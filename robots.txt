@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tasnimkhantithi.github.io/sitemap.xml

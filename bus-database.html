@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus ticket database | Tasnim Khan Tithi</title>
+<meta name="description" content="Case study: a MySQL database with 13 tables for a bus ticket service, with views, a trigger and a stored procedure.">
+<link rel="canonical" href="https://tasnimkhantithi.github.io/bus-database.html">
+<meta property="og:title" content="Bus ticket database | Tasnim Khan Tithi"><meta property="og:description" content="Case study: a MySQL database with 13 tables for a bus ticket service, with views, a trigger and a stored procedure."><meta property="og:type" content="website"><meta property="og:url" content="https://tasnimkhantithi.github.io/bus-database.html"><meta property="og:image" content="https://tasnimkhantithi.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=STIX+Two+Text:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Tasnim Khan Tithi", "url": "https://tasnimkhantithi.github.io/", "alumniOf": "Daffodil International University", "sameAs": ["https://github.com/TasnimKhanTithi", "https://www.linkedin.com/in/tasnim-khan-tithi-456a83310/"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w"><a class="name" href="index.html">Tasnim Khan Tithi</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="resume.html">Resume</a><a href="#contact">Contact</a></nav><button id="theme" type="button">Dark</button></div></header>
+<main id="main" class="w">
+<div class="case"><div>
+<h1>Thirteen tables behind a bus ticket</h1>
+<p>One ticket touches a passenger, a booking, a payment, a seat, a bus, a driver, a route and a schedule. For our database course, our group designed the MySQL tables that hold all of that together.</p>
+<section><h2>How the tables link</h2><p id="rel" aria-live="polite">Pick a table to see its links.</p><div class="erd"><svg viewBox="0 0 760 344" aria-label="Tables and their links"><line data-a="booking" data-b="schedule" x1="95" y1="218" x2="475" y2="126"/><line data-a="feedback" data-b="user" x1="285" y1="34" x2="95" y2="34"/><line data-a="feedback" data-b="route" x1="285" y1="34" x2="475" y2="34"/><line data-a="payment" data-b="booking" x1="95" y1="310" x2="95" y2="218"/><line data-a="schedule" data-b="route" x1="475" y1="126" x2="475" y2="34"/><line data-a="schedule" data-b="bus" x1="475" y1="126" x2="665" y2="218"/><line data-a="schedule" data-b="driver" x1="475" y1="126" x2="665" y2="34"/><line data-a="seat" data-b="bus" x1="475" y1="310" x2="665" y2="218"/><line data-a="service" data-b="bus" x1="665" y1="310" x2="665" y2="218"/><line data-a="staff" data-b="bus" x1="665" y1="126" x2="665" y2="218"/><line data-a="ticket" data-b="booking" x1="285" y1="310" x2="95" y2="218"/><line data-a="ticket" data-b="seat" x1="285" y1="310" x2="475" y2="310"/><line data-a="user_booking" data-b="user" x1="95" y1="126" x2="95" y2="34"/><line data-a="user_booking" data-b="booking" x1="95" y1="126" x2="95" y2="218"/><g role="button" tabindex="0" aria-pressed="false" data-t="user"><rect x="23" y="14" width="144" height="40" rx="4"/><text x="95" y="39">user</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="user_booking"><rect x="23" y="106" width="144" height="40" rx="4"/><text x="95" y="131">user_booking</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="booking"><rect x="23" y="198" width="144" height="40" rx="4"/><text x="95" y="223">booking</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="payment"><rect x="23" y="290" width="144" height="40" rx="4"/><text x="95" y="315">payment</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="feedback"><rect x="213" y="14" width="144" height="40" rx="4"/><text x="285" y="39">feedback</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="ticket"><rect x="213" y="290" width="144" height="40" rx="4"/><text x="285" y="315">ticket</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="route"><rect x="403" y="14" width="144" height="40" rx="4"/><text x="475" y="39">route</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="schedule"><rect x="403" y="106" width="144" height="40" rx="4"/><text x="475" y="131">schedule</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="seat"><rect x="403" y="290" width="144" height="40" rx="4"/><text x="475" y="315">seat</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="driver"><rect x="593" y="14" width="144" height="40" rx="4"/><text x="665" y="39">driver</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="staff"><rect x="593" y="106" width="144" height="40" rx="4"/><text x="665" y="131">staff</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="bus"><rect x="593" y="198" width="144" height="40" rx="4"/><text x="665" y="223">bus</text></g><g role="button" tabindex="0" aria-pressed="false" data-t="service"><rect x="593" y="290" width="144" height="40" rx="4"/><text x="665" y="315">service</text></g></svg></div></section>
+<section><h2>Finding someone's bookings</h2><p>This procedure joins five tables to list a user's tickets with their price and route.</p><pre tabindex="0"><code>CREATE PROCEDURE `GetUserBookings`(IN userId INT)
+BEGIN
+    SELECT 
+        b.booking_id,
+        b.booking_date,
+        t.ticket_id,
+        t.price,
+        r.start_location,
+        r.end_location
+    FROM booking b
+    JOIN ticket t ON b.booking_id = t.booking_id
+    JOIN user_booking ub ON b.booking_id = ub.booking_id
+    JOIN schedule s ON b.schedule_id = s.schedule_id
+    JOIN route r ON s.route_id = r.route_id
+    WHERE ub.user_id = userId;
+END</code></pre></section>
+<section><h2>Refusing bad ratings</h2><p>A trigger checks each rating before it is saved, so a wrong value never reaches the table.</p><pre tabindex="0"><code>IF NEW.rating &lt; 1 OR NEW.rating &gt; 5 THEN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Rating must be between 1 and 5';
+END IF;</code></pre></section>
+<section><h2>What's missing</h2><p>The database doesn't yet stop the same seat from being sold twice for one schedule. That is the first thing to fix. After that, it needs a simple web interface.</p></section></div>
+<aside><div class="in"><dl><dt>Type</dt><dd>Group project, database course</dd><dt>My role</dt><dd>I wrote code, tested the project and fixed bugs</dd><dt>Tools</dt><dd>MySQL / MariaDB, SQL</dd><dt>Contents</dt><dd>13 tables, 2 views, 1 stored procedure, 1 trigger</dd></dl><p><a class="btn" href="https://github.com/TasnimKhanTithi/bus-ticket-database">SQL files</a></p></div></aside></div>
+<div class="contact" id="contact"><h2>Contact</h2><p>I'm looking for an entry-level role in machine learning, data, software or IT, and I'm interested in graduate study. Email is the best way to reach me.</p>
+<div class="act"><a class="btn" href="mailto:tasnimtithi41@gmail.com">Email me</a><button class="btn alt" id="copy" type="button">Copy email address</button><a href="https://www.linkedin.com/in/tasnim-khan-tithi-456a83310/">LinkedIn</a><a href="https://github.com/TasnimKhanTithi">GitHub</a></div></div>
+</main>
+<footer><div class="w"><span>Tasnim Khan Tithi, Tangail, Bangladesh</span><span>Last updated 26 December 2026</span></div></footer>
+<script src="site.js?v=6"></script>
+</body>
+</html>

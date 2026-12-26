@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultrasound tumor segmentation | Tasnim Khan Tithi</title>
+<meta name="description" content="Thesis case study: semi-supervised tumor segmentation in breast, ovarian and thyroid ultrasound with labels for 20% of the training images.">
+<link rel="canonical" href="https://tasnimkhantithi.github.io/thesis.html">
+<meta property="og:title" content="Ultrasound tumor segmentation | Tasnim Khan Tithi"><meta property="og:description" content="Thesis case study: semi-supervised tumor segmentation in breast, ovarian and thyroid ultrasound with labels for 20% of the training images."><meta property="og:type" content="website"><meta property="og:url" content="https://tasnimkhantithi.github.io/thesis.html"><meta property="og:image" content="https://tasnimkhantithi.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=STIX+Two+Text:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Tasnim Khan Tithi", "url": "https://tasnimkhantithi.github.io/", "alumniOf": "Daffodil International University", "sameAs": ["https://github.com/TasnimKhanTithi", "https://www.linkedin.com/in/tasnim-khan-tithi-456a83310/"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w"><a class="name" href="index.html">Tasnim Khan Tithi</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="resume.html">Resume</a><a href="#contact">Contact</a></nav><button id="theme" type="button">Dark</button></div></header>
+<main id="main" class="w">
+<div class="case"><div>
+<h1>Outlining tumors with one label in five</h1>
+<p>A model that outlines tumors normally needs an expert to outline thousands of examples first. For our B.Sc. thesis, Mariam Az Samia and I tested how close we could get when 80% of the training images had no labels.</p>
+<section><h2>The data</h2><p>We pooled 5,889 images from three public datasets: 927 breast (BUSI_WHU), 1,469 ovarian (MMOTU) and 3,493 thyroid (TN3K).</p><div class="split" role="img" aria-label="801 labeled training, 3,206 unlabeled training, 706 validation and 1,176 test images"><span style="flex:801;background:var(--ac)"></span><span style="flex:3206;background:var(--bar)"></span><span style="flex:706;background:#c98a12"></span><span style="flex:1176;background:var(--ink)"></span></div><ul class="key"><li><i style="background:var(--ac)"></i>Training, labeled: 801</li><li><i style="background:var(--bar)"></i>Training, labels hidden: 3,206</li><li><i style="background:#c98a12"></i>Validation: 706</li><li><i style="background:var(--ink)"></i>Test: 1,176</li></ul></section>
+<section><h2>Results</h2><p>Dice measures how well the model's outline overlaps the expert's. 100% is a perfect match. Pick a dataset to see where each model does well.</p>
+<div id="dice" data-v='[[85.54, 87.92, 87.78, 84.38], [78.12, 83.49, 80.99, 76.27], [83.88, 87.1, 85.01, 83.07], [80.23, 83.15, 81.59, 79.36], [81.25, 85.76, 82.77, 80.13], [82.4, 87.79, 83.95, 81.16]]'><div class="seg"><button type="button" aria-pressed="true">All test images</button><button type="button" aria-pressed="false">Breast</button><button type="button" aria-pressed="false">Ovary</button><button type="button" aria-pressed="false">Thyroid</button></div><div class="bars"><div><span>U-Net, all labels</span><i style="width:85.54%"></i><b class="num">85.54%</b></div><div><span>U-Net</span><i style="width:78.12%"></i><b class="num">78.12%</b></div><div><span>U-Net + wavelet</span><i style="width:83.88%"></i><b class="num">83.88%</b></div><div><span>Attention U-Net</span><i style="width:80.23%"></i><b class="num">80.23%</b></div><div><span>Attention + wavelet</span><i style="width:81.25%"></i><b class="num">81.25%</b></div><div class=hi><span>FAMT-PPC (ours)</span><i style="width:82.4%"></i><b class="num">82.40%</b></div></div></div>
+<p class="sm mut">The first model used all the labels. The other five used 20%. No test-time augmentation.</p>
+<p>Most of the gain came from missing less. FAMT-PPC found 78.72% of tumor pixels, against 71.15% for the 20% baseline, while precision stayed about the same (86.43% and 86.60%).</p></section>
+<section><h2>How FAMT-PPC works</h2><ul><li><b>Mean Teacher.</b> A slowly updated copy of the model labels the unlabeled images, and the main model learns from those labels.</li><li><b>Wavelet front-end.</b> A Haar transform splits each scan into a smooth part and three edge maps before the network sees it.</li><li><b>Attention U-Net.</b> Attention gates turn down background areas such as speckle.</li><li><b>Probabilistic prototypes.</b> The model compares each pixel with learned examples of tumor and background, and uses the edge maps to judge how sure it is.</li></ul></section>
+<section id="haar"><h2>See what the wavelet step does</h2><p>Your browser is running the same four Haar filters on a real test scan.</p><div class="seg"><button type="button" aria-pressed="true" data-f="03">Breast</button><button type="button" aria-pressed="false" data-f="12">Ovary</button><button type="button" aria-pressed="false" data-f="23">Thyroid</button></div>
+<div class="wave"><figure><canvas width="125" height="125"></canvas><figcaption>Smooth copy (LL)</figcaption></figure><figure><canvas width="125" height="125"></canvas><figcaption>Horizontal edges (LH)</figcaption></figure><figure><canvas width="125" height="125"></canvas><figcaption>Vertical edges (HL)</figcaption></figure><figure><canvas width="125" height="125"></canvas><figcaption>Diagonal detail (HH)</figcaption></figure></div><p class="sm mut">Edge maps are brightened so you can see them.</p>
+<pre tabindex="0"><code>ll = torch.tensor([[0.5,  0.5], [0.5,  0.5]])
+lh = torch.tensor([[0.5,  0.5], [-0.5, -0.5]])
+hl = torch.tensor([[0.5, -0.5], [0.5, -0.5]])
+hh = torch.tensor([[0.5, -0.5], [-0.5, 0.5]])</code></pre><p class="sm mut">From DWT_Haar in the thesis notebook.</p></section>
+<section><h2>What didn't go as expected</h2><p>A plain U-Net with only the wavelet step scored 83.88%, higher than our full model at 82.40%. We ran it as an extra test, outside the thesis report. It suggests the wavelet step does much of the work.</p><p>With one run per model, a gap this small may be partly chance.</p></section>
+<section><h2>Limits</h2><ul><li>We trained each model once, so we can't say how much the scores vary.</li><li>We split the data by image, not by patient. Images from one patient could be in both training and test.</li><li>We didn't test on scans from outside these three datasets.</li><li>This is research code. It must not be used for medical decisions.</li></ul></section></div>
+<aside><div class="in"><dl><dt>Type</dt><dd>B.Sc. thesis, 2026</dd><dt>Team</dt><dd>Tasnim Khan Tithi and Mariam Az Samia</dd><dt>Supervisor</dt><dd>Dr. Md Zahid Hasan, Professor</dd><dt>Co-supervisor</dt><dd>Md Aynul Hasan Nahid, Lecturer</dd><dt>Tools</dt><dd>Python, PyTorch, Kaggle GPU</dd><dt>Full title</dt><dd>Frequency-Aware Semi-Supervised Tumor Segmentation Across Multi-Organ Ultrasound with Probabilistic Prototypes</dd></dl><p><a class="btn" href="https://github.com/TasnimKhanTithi/ultrasound-tumor-segmentation">Code and notebooks</a></p><p><a href="index.html">Compare the models on real scans</a></p></div></aside></div>
+<div class="contact" id="contact"><h2>Contact</h2><p>I'm looking for an entry-level role in machine learning, data, software or IT, and I'm interested in graduate study. Email is the best way to reach me.</p>
+<div class="act"><a class="btn" href="mailto:tasnimtithi41@gmail.com">Email me</a><button class="btn alt" id="copy" type="button">Copy email address</button><a href="https://www.linkedin.com/in/tasnim-khan-tithi-456a83310/">LinkedIn</a><a href="https://github.com/TasnimKhanTithi">GitHub</a></div></div>
+</main>
+<footer><div class="w"><span>Tasnim Khan Tithi, Tangail, Bangladesh</span><span>Last updated 26 December 2026</span></div></footer>
+<script src="site.js?v=6"></script>
+</body>
+</html>
